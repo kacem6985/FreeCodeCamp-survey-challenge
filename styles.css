@@ -1,0 +1,515 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #c9e6ffa0;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+h1, h4 {
+    text-align: center;
+    color: #2c3e50;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+h4 {
+    margin-bottom: 20px;
+}
+
+/* Title Section */
+#title {
+    margin-bottom: 20px;
+}
+
+#title h1 {
+    font-size: 2.5em;
+    margin-bottom: 5px;
+}
+
+#title h4 {
+    font-size: 1.2em;
+    color: #7f8c8d;
+}
+
+/* Survey Body */
+#survey_body {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Personal Info Section */
+#personal_info {
+    margin-bottom: 20px;
+}
+
+.personal_input h4 {
+    font-size: 1.1em;
+    margin-bottom: 5px;
+}
+
+.personal_input input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #bdc3c7;
+    font-size: 1em;
+
+}
+.personal_input_box{
+    border: 1px solid #9fd4d8;
+    transition: 80ms ease-in-out;
+}
+.personal_input_box:hover{
+    border: 2px solid #13b2be;
+    transition: 80ms ease-in-out;
+}
+.personal_input_box:focus {
+    border: 2px solid #741494;
+    transition: 140ms ease-in-out;
+    outline: none;
+
+}
+.input_clear {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    position: relative;
+    
+}
+.clearify {
+    height: fit-content;
+    width: fit-content;
+    font-size: smaller;
+    background-color: #068f74;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto 0px;
+    transition: 1s;
+    z-index: 1;
+    right: 100px;
+}
+
+.plaseholder {
+    background-color: #07a989;
+    color: #fff;
+    border: none;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: smaller;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    transition: background-color 0.3s;
+}
+.plaseholder:active{
+    background-color: #0d5a4a;
+    transition: 0.7s;
+}
+
+
+.help-box {
+    display: none;
+    position: absolute;
+    top: -70px; /* Adjust this value to move the help box above the input */
+    right: -250px;
+    background-color: #f9f9f9;
+    border: 1px solid #c0bfbf;
+    padding: 10px;
+    width: 250px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 2;
+    font-size: 14px;
+    transition-duration: 1s;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif   ;
+    
+    
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateX(0px);
+    }
+    to {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(20px);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        visibility: visible;
+        transform:translateX(20px);
+    }
+    to {
+        opacity: 0;
+        visibility: hidden;
+        transform:translateX(0px);
+    }
+}
+
+@keyframes RatingWordEffect {
+    from {
+        transform: rotate(0deg);
+        transform: scale(0);
+        
+        
+    }
+    to {
+        transform: rotate(30deg);
+        transform: scale(1);
+        
+        
+    }
+}
+
+
+
+
+
+/* Recommendation Section */
+#recommendation_section {
+    margin-bottom: 20px;
+    margin-top: 20px;
+    position: relative;
+    z-index: 3; /* Ensures the main content stays above the blur effect */
+    border-radius: 10px;
+    padding: 20px;
+
+}
+
+
+#recommendation_section_blur_effect {
+    position: absolute;
+    border: solid 1px rgb(255, 255, 255);
+    border-radius: 28px;
+    width: 86%;
+    height: 30%;
+    top: 90%;
+    left: 7%;
+    background: rgba(255, 255, 255, 0.221); /* Slight white background */
+    backdrop-filter: blur(10px); /* Creates the blur effect */
+    z-index: 2; /* Ensures it stays behind the main content */
+}
+
+@keyframes scalvisible{
+    from{
+        transform: scale(1); 
+        visibility: hidden;
+        opacity: 0;
+    }to{
+        transform: scale(1.1);
+        visibility: visible;
+        opacity: 4;
+    }
+}
+@keyframes scalunvisible{
+    from{
+        transform: scale(1.1); 
+        visibility: visible;
+        opacity: 1;
+    }to{
+        transform: scale(1);
+        visibility: hidden;
+        opacity: 0;
+    }
+}
+
+#recommendation_section h4 {
+    margin-bottom: 10px;
+
+}
+
+
+.rating input[type="range"] {
+    width: 80%;
+    margin-left: 10%;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    border-radius: 5px;
+    background: #dfe6e9;
+    outline: none;
+    opacity: 0.8;
+    transition: opacity .15s ease-in-out;
+}
+
+.rating input[type="range"]:hover {
+    opacity: 1;
+}
+
+.rating input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #2c3e50;
+    cursor: pointer;
+}
+
+.rating input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #2c3e50;
+    cursor: pointer;
+}
+
+.rating label {
+    text-align: center;
+    color: hsl(0, 0%, 100%);
+    font-weight:700 ;
+    
+}
+#label_box{
+
+    margin-top: 10px;
+    font-size: 1.1em;
+    width:fit-content;
+    height: fit-content;
+    padding: 2px;
+    border: 1px solid #7f8c8d;
+    border-radius: 7px;
+    background-color: rgba(0, 0, 0, 0.467);
+    background-size:auto  cover;
+
+}
+
+#label_container{
+    display: flex;
+    height: fit-content;
+    width: 100%;
+    justify-content: center;
+
+}
+
+/* Improvement Section */
+#improvment_section h4 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+
+#improvment_section  {
+    margin-top: 70px;
+
+}
+
+#improvment_section input[type="checkbox"] {
+    margin-right: 10px;
+}
+/* Hide the default checkbox */
+input[type="checkbox"] {
+    display: none;
+}
+
+/* Style the custom checkbox */
+.checkboxstyle {
+    position: relative;
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #666;
+    border-radius: 3px;
+    margin-right: 8px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+/* Style for the checkmark using pseudo-element */
+.checkboxstyle::after {
+    content: '';
+    position: absolute;
+    display: none;
+    left: 5px;
+    top: -1px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+@keyframes transX{
+
+    from{
+        transform: translateX(0px);
+    }
+    to{
+        transform: translateX(14px);
+    }
+
+}
+@keyframes trans-X{
+
+    from{
+        transform: translateX(14px);
+    }
+    to{
+        transform: translateX(0px);
+    }
+
+}
+
+
+/* Show checkmark when checkbox is checked */
+input[type="checkbox"]:checked + .checkboxstyle {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+
+
+}
+
+input[type="checkbox"]:checked + .checkboxstyle::after {
+    display: block;
+}
+
+/* Style the label container */
+
+
+#improvment_section {
+    margin-bottom: 20px;
+    margin-top: 20px;
+    position: relative;
+    z-index: 3; /* Ensures the main content stays above the blur effect */
+    border-radius: 10px;
+    padding: 20px;
+
+}
+
+
+#improvment_section_blur_effect {
+    position: absolute;
+    border: solid 1px rgb(255, 255, 255);
+    border-radius: 28px;
+    width: 88%;
+    height:95%;
+    top: 127%;
+    left: 6%;
+    background: rgba(255, 255, 255, 0.221); /* Slight white background */
+    backdrop-filter: blur(10px); /* Creates the blur effect */
+    z-index: 2; /* Ensures it stays behind the main content */
+}
+
+
+
+label {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    cursor: pointer;
+}
+
+/* Style the paragraph text */
+label p {
+    margin: 0;
+    display: inline-block;
+}
+
+/* Hover effect */
+label:hover .checkboxstyle {
+    border-color: #4CAF50;
+}
+
+/* Optional: Add transition for smooth effect */
+.checkboxstyle {
+    transition: all 0.2s ease;
+}
+
+/* Suggestion Section */
+#suggestion_section h5 {
+    margin-top: 10px;
+    margin-bottom: 18px;
+    font-size: larger;
+}
+
+#suggestion_section textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #bdc3c7;
+    font-size: 1em;
+    resize: vertical;
+    margin-bottom: 15px;
+    outline: none;
+    font-size: large;
+    transition: 1s;
+    color: #2c2c2c;
+}
+
+
+#comment_input:hover {
+    outline: none;
+    border: 1px solid #15846e; 
+
+
+}
+
+#comment_input:focus {
+
+    border: 1px solid #158770; 
+}
+
+/* Button Section */
+#button_section {
+    text-align: center;
+    margin-top: 20px;
+}
+
+#submit {
+    background-color: #2c3e50;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#submit:hover {
+    background-color: #16a085;
+    
+
+}
+#submit:active{
+
+    background-color: #107662;
+
+
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 30px;
+}
+
+footer p {
+    color: #7f8c8d;
+}
